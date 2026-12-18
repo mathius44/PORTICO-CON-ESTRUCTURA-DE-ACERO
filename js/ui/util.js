@@ -154,7 +154,7 @@
   }
 
   function reducido() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return false;
   }
 
   function contar(nodo, destino, dec, sufijo) {
