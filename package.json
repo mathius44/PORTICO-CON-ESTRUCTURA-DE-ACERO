@@ -1,0 +1,10 @@
+{
+  "name": "portico3d-web",
+  "version": "2.0.0",
+  "description": "Motor de calculo de naves y porticos de acero (AISC 360 LRFD + E.030) equivalente a PORTICO3D.lsp",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node tests/run.js"
+  }
+}

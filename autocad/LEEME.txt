@@ -1,0 +1,30 @@
+PORTICO3D v2.0 - Generador parametrico de porticos de acero 3D (AutoLISP + DCL)
+==============================================================================
+
+ARCHIVOS
+  PORTICO3D.lsp   Programa (1609 lineas, 153 funciones)
+  PORTICO3D.dcl   Interfaz: panel principal + 3 modulos (Proyecto, Geometria, Cargas)
+
+INSTALACION (una sola vez)
+  1. Copie PORTICO3D.lsp y PORTICO3D.dcl en una misma carpeta, p. ej. C:\PORTICO3D
+  2. AutoCAD > OPTIONS > Archivos > Ruta de busqueda de archivos de soporte > Agregar
+     la carpeta C:\PORTICO3D. Agreguela tambien en "Ubicaciones de confianza".
+  3. Escriba APPLOAD, seleccione PORTICO3D.lsp y pulse Cargar.
+     (Para cargarlo siempre: boton "Contenido" del Conjunto de inicio > Agregar.)
+  4. Debe aparecer: "PORTICO3D v2.0 cargado. Comandos: PORTICO3D, P3DR, ..."
+  Si el DCL no esta en las rutas de soporte, el programa pedira ubicarlo una vez.
+
+COMANDOS
+  PORTICO3D  Interfaz completa (valida, analiza, verifica y dibuja en 3D)
+  P3DR       Regenera con la ultima configuracion, sin dialogo
+  P3DINFO    Informacion de una barra (perfil, longitud, utilizacion)
+  P3DBORRAR  Borra todo lo dibujado por el programa (capas P3D-*)
+  P3DDEMO    Caso de estudio: nave 18 x 24 m, 5 porticos, S355
+
+RECOMENDACIONES
+  - Guarde el dibujo antes de generar: el reporte CSV y la memoria TXT se
+    escriben en la carpeta del dibujo.
+  - Para reproducir el caso del informe active en el Modulo 3
+    "Aceptar sugerencias de perfil" (resultado: HEB 240 / IPE 450, 19.67 t).
+  - Probado en AutoCAD 2023. Resultados de predimensionamiento: requieren
+    revision profesional independiente.

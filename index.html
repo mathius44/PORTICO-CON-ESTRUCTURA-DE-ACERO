@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es" data-paleta="oceano">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PORTICO3D Web · Diseño de naves y pórticos de acero</title>
+<meta name="description" content="PORTICO3D Web: diseña naves industriales y pórticos de acero estructural desde el navegador. Análisis matricial, verificación AISC 360-22 LRFD, sismo E.030, memoria de cálculo en PDF y exportación para AutoCAD.">
+<meta name="author" content="Mathius Nicolás Barrionuevo Ubillus">
+<meta name="keywords" content="pórticos de acero, nave industrial, AISC 360, E.030, E.090, análisis matricial, AutoCAD, ingeniería civil">
+<meta name="theme-color" content="#1C3A70">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="PORTICO3D Web · Diseño de naves y pórticos de acero">
+<meta property="og:description" content="Diseña, verifica y exporta naves industriales de acero estructural: análisis matricial, AISC 360-22, E.030 y memoria de cálculo en PDF.">
+<meta property="og:image" content="assets/og.svg">
+<meta property="og:image:alt" content="PORTICO3D, diseño de naves de acero">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PORTICO3D Web">
+<meta name="twitter:description" content="Diseño de naves y pórticos de acero estructural desde el navegador.">
+<meta name="twitter:image" content="assets/og.svg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/paletas.css">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/vistas.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+try {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  window.THREE = THREE;
+  window.OrbitControls = OrbitControls;
+  try {
+    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+    window.RoomEnvironment = RoomEnvironment;
+  } catch (e2) {}
+  window.__threeListo = true;
+  window.dispatchEvent(new Event('three-listo'));
+} catch (e) {
+  window.__threeError = true;
+  window.dispatchEvent(new Event('three-error'));
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera-in">
+    <a class="marca" href="#/inicio" aria-label="PORTICO3D, ir al inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="1" fill="var(--primario)"/><path d="M8 25V14l8-6 8 6v11M8 14h16M16 8v6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>PORTICO<b>3D</b></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#/inicio" data-ruta="inicio"><i>01</i>Inicio</a>
+      <a href="#/disenar" data-ruta="disenar"><i>02</i>Diseñar</a>
+      <a href="#/resultados" data-ruta="resultados"><i>03</i>Resultados</a>
+      <a href="#/exportar" data-ruta="exportar"><i>04</i>Exportar</a>
+      <a href="#/documentacion" data-ruta="documentacion"><i>05</i>¿Cómo calcula?</a>
+    </nav>
+  </div>
+</header>
+<div class="traza" id="traza" aria-hidden="true"></div>
+
+<main id="contenido" tabindex="-1">
+  <div id="aviso-motor" class="contenedor" hidden></div>
+
+  <section class="vista" id="vista-inicio" data-vista="inicio" aria-labelledby="titulo-inicio">
+    <div class="hero reg" id="hero">
+      <div class="hero-visor" id="hero-visor" role="img" aria-label="Modelo tridimensional de una nave industrial de acero que se monta y gira lentamente"></div>
+      <div class="hero-cab">
+        <h1 class="hero-titulo" id="titulo-inicio"><span class="sr">PORTICO3D</span><span class="hero-letras" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">C</span><span style="--i:6">O</span><span class="ac" style="--i:7">3</span><span class="ac" style="--i:8">D</span></span></h1>
+        <p class="hero-sub">Diseño de naves de acero</p>
+        <p class="hero-desc">Modela, verifica y exporta naves industriales con perfiles laminados, pórticos planos y metrado automático.</p>
+        <div class="hero-datos">
+          <p class="hero-lado"><span>Verificación</span>AISC 360-22 · LRFD</p>
+          <p class="hero-lado"><span>Norma peruana</span>E.030 · E.090</p>
+        </div>
+      </div>
+      <div class="hero-pie">
+        <button type="button" class="desliza" id="desliza" aria-label="Desliza para ver las acciones"><span>Desliza</span><i></i></button>
+      </div>
+    </div>
+
+    <div class="contenedor">
+      <section class="acciones" id="acciones" aria-labelledby="acc-tit">
+        <header class="acc-cab rev">
+          <p class="sobre"><span class="num">A</span>Por dónde empezar</p>
+          <h2 id="acc-tit">Tres caminos, un mismo cálculo.</h2>
+        </header>
+        <nav class="acc-lista" aria-label="Acciones principales">
+          <a class="acc rev" href="#/disenar"><span class="acc-n">01</span><span class="acc-t">Diseñar mi pórtico</span><span class="acc-d">Define geometría, perfiles y cargas con el modelo 3D actualizándose en vivo.</span><span class="ico" data-ico="flecha"></span></a>
+          <a class="acc rev" href="#/documentacion"><span class="acc-n">02</span><span class="acc-t">¿Cómo calcula?</span><span class="acc-d">Fórmulas, normas y el flujo completo del programa, paso a paso.</span><span class="ico" data-ico="flecha"></span></a>
+          <a class="acc rev" href="#/exportar"><span class="acc-n">03</span><span class="acc-t">Para AutoCAD</span><span class="acc-d">Memoria en PDF, tabla de barras y el programa original en AutoLISP.</span><span class="ico" data-ico="flecha"></span></a>
+        </nav>
+      </section>
+
+      <section class="cifras-bloque" aria-label="Cifras del caso de ejemplo">
+        <p class="cota rev"><span>Caso de ejemplo NAVE-3D-01 · 18 m × 24 m · cinco pórticos · acero S355</span></p>
+        <div class="cifras rev" id="cifras">
+          <div class="cifra"><div class="cifra-n" data-cifra="peso">—</div><p class="cifra-t">Peso total de acero</p></div>
+          <div class="cifra"><div class="cifra-n" data-cifra="barras">—</div><p class="cifra-t">Barras modeladas</p></div>
+          <div class="cifra"><div class="cifra-n" data-cifra="nudos">—</div><p class="cifra-t">Nudos únicos</p></div>
+          <div class="cifra"><div class="cifra-n" data-cifra="umax">—</div><p class="cifra-t" data-cifra="critica">Utilización máxima</p></div>
+        </div>
+      </section>
+
+      <div class="creditos rev">
+        <h3>Hecho en la Universidad Nacional del Santa</h3>
+        <dl>
+          <dt>Autor</dt><dd>Mathius Nicolás Barrionuevo Ubillus</dd>
+          <dt>Carrera</dt><dd>Ingeniería Civil, Universidad Nacional del Santa</dd>
+          <dt>Curso</dt><dd>Programación Aplicada</dd>
+          <dt>Docente</dt><dd>Carlos Alfredo Mendoza Corpus</dd>
+          <dt>Origen</dt><dd>Versión web del programa AutoLISP PORTICO3D para AutoCAD</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-disenar" data-vista="disenar" aria-labelledby="titulo-disenar" hidden>
+    <div class="contenedor">
+      <header class="vista-cab">
+        <p class="sobre"><span class="num">02</span>Paso a paso</p>
+        <h2 id="titulo-disenar">Diseñar <em>mi pórtico</em></h2>
+        <p class="lede">Define el proyecto, la geometría y las cargas. El modelo 3D se actualiza mientras escribes y los datos se validan en vivo.</p>
+      </header>
+      <div class="disena-grid">
+        <div class="tarjeta form-card reg">
+          <div class="form-acciones">
+            <button type="button" class="btn btn-claro btn-chico" id="btn-ejemplo">Cargar ejemplo NAVE-3D-01</button>
+            <button type="button" class="btn btn-claro btn-chico" id="btn-auto">Autodimensionar</button>
+            <button type="button" class="btn" id="btn-calcular">Calcular <span class="ico" data-ico="flecha"></span></button>
+          </div>
+          <div class="pasos" role="tablist" aria-label="Pasos del diseño" id="pasos"></div>
+          <div id="paneles"></div>
+          <div class="pasos-nav">
+            <button type="button" class="btn btn-claro btn-chico" id="paso-ant">Anterior</button>
+            <button type="button" class="btn btn-chico" id="paso-sig">Siguiente</button>
+          </div>
+          <div class="val-resumen" id="val-resumen" aria-live="polite"></div>
+          <ul class="cambios-lista" id="dis-cambios" hidden></ul>
+        </div>
+        <aside class="tarjeta visor-card reg" aria-label="Vista previa en 3D">
+          <div class="visor" id="visor-diseno">
+            <div class="visor-etiqueta" id="visor-diseno-etq"></div>
+          </div>
+          <div class="visor-pie" id="visor-diseno-pie"><span>Arrastra para girar. Ctrl + rueda para acercar.</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-resultados" data-vista="resultados" aria-labelledby="titulo-resultados" hidden>
+    <div class="contenedor">
+      <header class="vista-cab">
+        <p class="sobre"><span class="num">03</span>Verificación y análisis</p>
+        <h2 id="titulo-resultados">Los <em>resultados</em></h2>
+        <p class="lede">Resumen del cálculo, utilización de cada barra, diagramas del pórtico tipo, servicio, sismo y metrado.</p>
+      </header>
+      <div id="res-contenido"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-exportar" data-vista="exportar" aria-labelledby="titulo-exportar" hidden>
+    <div class="contenedor">
+      <header class="vista-cab">
+        <p class="sobre"><span class="num">04</span>Entregables</p>
+        <h2 id="titulo-exportar">Exportar <em>entregables</em></h2>
+        <p class="lede">Memoria de cálculo, tabla de barras, proyecto guardado y el programa original para dibujar la estructura en AutoCAD.</p>
+      </header>
+      <div id="exp-contenido"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-documentacion" data-vista="documentacion" aria-labelledby="titulo-doc" hidden>
+    <div class="contenedor">
+      <header class="vista-cab">
+        <p class="sobre"><span class="num">05</span>Documentación</p>
+        <h2 id="titulo-doc">¿Cómo <em>calcula?</em></h2>
+        <p class="lede">Las fórmulas y normas que aplica el programa, tal como están implementadas en el código.</p>
+      </header>
+      <div class="doc-grid">
+        <nav class="doc-toc" id="doc-toc" aria-label="Contenido de la documentación"></nav>
+        <article class="doc" id="doc-contenido"><p class="doc-cargando">Preparando la documentación…</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-in">
+    <span>PORTICO3D Web · Mathius Nicolás Barrionuevo Ubillus · Universidad Nacional del Santa</span>
+    <span>Resultados de predimensionamiento: requieren revisión profesional independiente.</span>
+  </div>
+</footer>
+
+<div id="avisos-flotantes" role="status" aria-live="polite"></div>
+
+<script src="js/engine/datos.js"></script>
+<script src="js/engine/validar.js"></script>
+<script src="js/engine/geometria.js"></script>
+<script src="js/engine/matriz.js"></script>
+<script src="js/engine/analisis.js"></script>
+<script src="js/engine/diseno.js"></script>
+<script src="js/engine/calcular.js"></script>
+<script src="js/engine/exportar.js"></script>
+<script src="js/ui/util.js"></script>
+<script src="js/ui/paleta.js"></script>
+<script src="js/ui/router.js"></script>
+<script src="js/ui/visor3d.js"></script>
+<script src="js/ui/hero3d.js"></script>
+<script src="js/ui/avisos.js"></script>
+<script src="js/ui/formulario.js"></script>
+<script src="js/ui/graficos.js"></script>
+<script src="js/ui/resultados.js"></script>
+<script src="js/ui/exportar.js"></script>
+<script src="js/ui/docs.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>

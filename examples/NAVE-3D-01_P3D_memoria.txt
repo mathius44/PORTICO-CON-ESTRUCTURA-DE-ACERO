@@ -1,0 +1,27 @@
+==================================================================
+ PORTICO3D v2.0  -  MEMORIA DE CALCULO RESUMIDA
+==================================================================
+ Proyecto   : NAVE-3D-01   Proyectista: 
+ Tipologia  : Nave industrial a dos aguas
+ Normativa  : E.090 + AISC 360-22 (LRFD)
+ Acero      : EN S355  Fy = 355 MPa
+ Apoyos     : Empotrados (6 GDL restringidos)
+ Barras     : 134   Nudos: 182
+ Peso total : 16.95 t
+------------------------------------------------------------------
+ MAXIMA RELACION DE UTILIZACION POR ROL
+   hastial   IPE 240        U = 0.349  (H001)  Conforme
+   diag      BR 20          U = 0.252  (DT001)  Conforme
+   amarre    HEA 140        U = 0.187  (A001)  Conforme
+   tensor    BR 16          U = 0.079  (T001)  Conforme
+   correa    C 150x50x3     U = 0.847  (C001)  Conforme
+   viga      IPE 400        U = 0.483  (V004)  Conforme
+   pilar     HEB 200        U = 0.79  (P003)  Conforme
+------------------------------------------------------------------
+ ESTADOS LIMITE DE SERVICIO Y SISMO
+   Flecha vertical en cumbrera (D+L)       90.2692  <= 75 mm
+   Deriva lateral inelastica (E.030)       0.0147  <= 0.01 -
+   Cortante basal del portico interior     21.239 kN
+------------------------------------------------------------------
+ Nota: verificacion de predimensionamiento. Requiere revision
+ profesional independiente antes de su uso en obra.

@@ -1,0 +1,50 @@
+:root,
+[data-paleta="acero"] {
+  --tinta: #0F2B5B;
+  --primario: #1C3A70;
+  --acento: #5481AF;
+  --secundario: #9DC0D8;
+  --tinte: #E1EEF1;
+}
+
+[data-paleta="oceano"] {
+  --tinta: #1C1E3A;
+  --primario: #164B55;
+  --acento: #017A7B;
+  --secundario: #45A994;
+  --tinte: #FFFFD2;
+}
+
+[data-paleta="magenta"] {
+  --tinta: #761D4D;
+  --primario: #A72A65;
+  --acento: #FF0055;
+  --secundario: #D41B55;
+  --tinte: #EEC4DB;
+}
+
+[data-paleta="bosque"] {
+  --tinta: #002000;
+  --primario: #345500;
+  --acento: #77A80A;
+  --secundario: #658C00;
+  --tinte: #D5E4B6;
+}
+
+:root {
+  --fondo: #FFFFFF;
+  --fondo-2: color-mix(in srgb, var(--tinte) 38%, #ffffff);
+  --tinte-suave: color-mix(in srgb, var(--tinte) 55%, #ffffff);
+  --superficie: #ffffff;
+  --linea: color-mix(in srgb, var(--tinta) 11%, transparent);
+  --linea-fuerte: color-mix(in srgb, var(--tinta) 26%, transparent);
+  --suave: color-mix(in srgb, var(--tinta) 72%, #ffffff);
+  --tenue: color-mix(in srgb, var(--tinta) 46%, #ffffff);
+  --resalte: color-mix(in srgb, var(--tinte) 42%, #ffffff);
+  --ok: #1d8f5a;
+  --ok-fondo: #e4f5ec;
+  --aviso: #b9770e;
+  --aviso-fondo: #fdf1dc;
+  --mal: #c92f28;
+  --mal-fondo: #fce8e6;
+}
