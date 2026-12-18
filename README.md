@@ -6,13 +6,13 @@
 
 **Diseño de naves y pórticos de acero en el navegador.** Modela, verifica con AISC 360-22 y E.030, y exporta el resultado, sin instalar nada.
 
-[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-1f6feb?logo=github)](https://mathius44.github.io/portico3d/)
-[![Tests](https://github.com/mathius44/portico3d/actions/workflows/tests.yml/badge.svg)](https://github.com/mathius44/portico3d/actions/workflows/tests.yml)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-1f6feb?logo=github)](https://mathius44.github.io/PORTICO-CON-ESTRUCTURA-DE-ACERO/)
+[![Tests](https://github.com/mathius44/PORTICO-CON-ESTRUCTURA-DE-ACERO/actions/workflows/tests.yml/badge.svg)](https://github.com/mathius44/PORTICO-CON-ESTRUCTURA-DE-ACERO/actions/workflows/tests.yml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 [![AISC 360-22](https://img.shields.io/badge/AISC-360--22%20LRFD-5b6b8c)](docs/teoria.md)
 [![E.030 / E.090](https://img.shields.io/badge/Norma%20peruana-E.030%20%C2%B7%20E.090-b5472f)](docs/teoria.md)
 
-**[Abrir la demo](https://mathius44.github.io/portico3d/)**
+**[Abrir la demo](https://mathius44.github.io/PORTICO-CON-ESTRUCTURA-DE-ACERO/)**
 
 </div>
 
@@ -56,7 +56,7 @@ Es una aplicación estática. No hay servidor ni base de datos: todo el cálculo
 
 ### En la web
 
-1. Abre la [demo](https://mathius44.github.io/portico3d/) o sirve la carpeta localmente:
+1. Abre la [demo](https://mathius44.github.io/PORTICO-CON-ESTRUCTURA-DE-ACERO/) o sirve la carpeta localmente:
 
    ```bash
    python -m http.server 8080
